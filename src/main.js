@@ -3,7 +3,7 @@ import { createStage } from './scene.js';
 import { createLatte, drinkMaterial } from './latte.js';
 import { createAudio } from './audio.js';
 const $ = (i) => document.getElementById(i), Q = new URLSearchParams(location.search), V3 = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-const stage = await createStage($('c'), (k) => { $('load').textContent = `Esquentando a máquina ${Math.round(k * 100)}%`; }), { scene, camera, P, renderer } = stage, audio = createAudio(), latte = createLatte(renderer);
+const stage = await createStage($('c'), (k) => { if (!$('load').dataset.failed) $('load').textContent = `Esquentando a máquina ${Math.round(k * 100)}%`; }), { scene, camera, P, renderer } = stage, audio = createAudio(), latte = createLatte(renderer);
 
 // Fixed places on the bar.
 const GROUP = V3(-0.151, 0.34, 0.211), FORK = V3(-0.7, 0.146, 0.142), TAMP = V3(-0.62, 0.076, 0.44), DRIP = V3(-0.151, 0.1686, 0.222), TIP = V3(0.371, 0.263, 0.311); const board = new THREE.Box3().setFromObject(P.wooden_cutting_board); const POUR = V3(0.76, 0.034, 0.32); { const r = new THREE.Raycaster(V3(POUR.x, 1, POUR.z), V3(0, -1, 0)); const h = r.intersectObject(P.wooden_cutting_board, true)[0]; POUR.y = h ? h.point.y : board.max.y; }

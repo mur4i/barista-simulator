@@ -24,4 +24,14 @@ details{margin-top:20px;font-size:14px;max-width:34em}summary{cursor:pointer;opa
 <div id="hud"><div id="read" class="serif"></div><div id="hint"></div><div id="bar"><i></i><b></b></div><button id="next" hidden></button></div>
 <section id="title"><h1 class="serif">Primeiro<br>Turno</h1><p>Mói, compacta, extrai, vaporiza e desenha no leite. Cada xícara sai do jeito que a sua mão mandar.</p><button id="go">Abrir a cafeteria</button><details><summary>Créditos</summary><p>Modelos adaptados, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: <a href="https://sketchfab.com/3d-models/17042d9af8c5461e98876064fd80385d" target="_blank" rel="noopener">Coffee Machine</a>, lanzaboy. <a href="https://sketchfab.com/3d-models/78d7e61da65c4b368074c978e742bdfc" target="_blank" rel="noopener">Coffee Grinder</a>, lanzaboy. <a href="https://sketchfab.com/3d-models/992750b0df674378989fa915b0688ce1" target="_blank" rel="noopener">Coffee Cup</a>, inven2000. <a href="https://sketchfab.com/3d-models/82df114bcb8a4238a0c2e0bd381f2e50" target="_blank" rel="noopener">Milk Pitcher</a>, PixiArch. <a href="https://sketchfab.com/3d-models/4873908248a04f7b9af32a58a1918a28" target="_blank" rel="noopener">Coffee Paper Bag</a>, zdenkoroman. Luz, madeira, tábua, croissant e planta: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0).</p></details></section>
 <section id="over" class="off"><h2 class="serif" id="ot"></h2><p id="os"></p><dl id="od"></dl><div class="row"><button id="again">Próximo cliente</button><button id="photo" class="ghost">Salvar foto</button></div></section>
-<div id="load" class="serif">Esquentando a máquina</div><script type="module" src="./src/main.js"></script></body></html>
+<div id="load" class="serif">Esquentando a máquina</div><script type="module">
+const box = document.getElementById('load'), KEY = 'load-retry';
+let n = 0; try { n = +sessionStorage.getItem(KEY) || 0; } catch { n = 3; }
+const keep = (v) => { try { sessionStorage.setItem(KEY, v); } catch {} };
+// A failed module stays cached as failed, so only a reload can try it again.
+import('./src/main.js').then(() => keep(0), (err) => {
+  console.error(err); box.dataset.failed = 1;
+  if (n < 3) { keep(n + 1); box.textContent = 'A conexão falhou, tentando de novo'; setTimeout(() => location.reload(), 1200); return; }
+  keep(0); box.textContent = document.createElement('canvas').getContext('webgl2') ? 'Não deu pra carregar. Atualiza a página pra tentar de novo.' : 'Este navegador não tem WebGL 2, que o jogo precisa.';
+});
+</script></body></html>
